@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#08111f" />
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="俄罗斯方块小游戏">
+      <section class="game-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">TETRIS GAME</p>
+            <h1>俄罗斯方块</h1>
+          </div>
+          <button class="icon-button" id="soundBtn" type="button" aria-label="音效开关">♪</button>
+        </header>
+
+        <section class="hud" aria-label="游戏状态">
+          <div class="hud-card">
+            <span>分数</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="hud-card">
+            <span>等级</span>
+            <strong id="level">1</strong>
+          </div>
+          <div class="hud-card">
+            <span>行数</span>
+            <strong id="lines">0</strong>
+          </div>
+          <div class="hud-card best-card">
+            <span>最高</span>
+            <strong id="bestScore">0</strong>
+          </div>
+        </section>
+
+        <section class="stage-row">
+          <div class="board-wrap">
+            <canvas id="board" width="300" height="600" aria-label="游戏主画布"></canvas>
+            <div class="overlay is-visible" id="messageOverlay">
+              <div class="overlay-box">
+                <h2 id="messageTitle">准备开始</h2>
+                <p id="messageText">手机点击开始，电脑可用方向键、空格、P、R 操作。</p>
+                <button class="primary-action" id="overlayAction" type="button">开始游戏</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-info" aria-label="下一个方块">
+            <div class="preview-card">
+              <span>下一个</span>
+              <canvas id="next" width="96" height="96"></canvas>
+            </div>
+            <div class="tips">
+              <span>键盘</span>
+              <p>← → 移动，↑ 旋转，↓ 加速，空格落底。</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="touch-controls" aria-label="手机触控按钮">
+          <div class="control-grid main-controls">
+            <button data-action="left" type="button">左移</button>
+            <button data-action="rotate" type="button">旋转</button>
+            <button data-action="right" type="button">右移</button>
+          </div>
+          <div class="control-grid drop-controls">
+            <button data-action="down" type="button">加速下落</button>
+            <button data-action="drop" type="button">直接落底</button>
+          </div>
+          <div class="control-grid state-controls">
+            <button id="startPauseBtn" type="button">开始</button>
+            <button id="restartBtn" type="button">重新开始</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
